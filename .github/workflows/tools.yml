@@ -1,0 +1,19 @@
+name: Tools
+
+on: workflow_dispatch
+
+permissions:
+  contents: read  # the job may read the code, nothing more
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.10
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: python --version && node --version
