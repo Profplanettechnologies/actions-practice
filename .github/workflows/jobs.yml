@@ -1,0 +1,28 @@
+name: Jobs
+
+on: workflow_dispatch
+
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "written by first" > note.txt
+      - run: cat note.txt
+
+  second:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: sleep 20
+
+  third:
+    needs: [first, second]   # waits for both to succeed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: /tmp
+    steps:
+      - run: pwd
+      - run: cat note.txt
