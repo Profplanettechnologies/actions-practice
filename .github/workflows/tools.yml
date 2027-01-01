@@ -12,8 +12,12 @@ jobs:
     steps:
       - uses: actions/setup-python@v7
         with:
-          python-version: 3.10
+          python-version: '3.13'  # quoted: a version, not a number
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - run: python --version && node --version
+      - name: Use a secret
+        env:
+          PIN: ${{ secrets.PRACTICE_PIN }}
+        run: echo "The pin is $PIN"
