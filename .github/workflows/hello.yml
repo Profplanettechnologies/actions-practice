@@ -1,0 +1,27 @@
+# A practice workflow: what a runner is and what it has
+name: Hello
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello from a runner"
+
+      - name: Look around
+        run: |
+          cat /etc/os-release | head -2
+          python3 --version
+          node --version
+          pwd
+          ls
+
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Look again
+        run: ls
